@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesador de Planillas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Procesador de Planillas</h1>
+            <p>Combina columnas y normaliza texto de planillas</p>
+        </header>
+        
+        <main>
+            <section class="upload-section">
+                <h2>Cargar Planilla</h2>
+                <div class="upload-area" id="uploadArea">
+                    <p>Arrastra tu archivo de texto (TSV/TXT) aquí o haz clic para seleccionar</p>
+                    <input type="file" id="fileInput" accept=".txt,.tsv,.csv">
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <p>Archivo cargado: <span id="fileName"></span></p>
+                </div>
+            </section>
+            
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <h2>Vista Previa - Datos Originales</h2>
+                <div class="table-container">
+                    <table id="previewTable">
+                        <!-- La tabla se generará dinámicamente -->
+                    </table>
+                </div>
+                
+                <div class="actions">
+                    <button id="processBtn" class="btn-primary">Procesar Planilla</button>
+                    <button id="downloadBtn" class="btn-secondary" style="display: none;">Descargar Resultado</button>
+                </div>
+            </section>
+
+            <section class="result-section" id="resultSection" style="display: none;">
+                <h2>Resultado Procesado</h2>
+                <div class="table-container">
+                    <table id="resultTable">
+                        <!-- La tabla de resultados se generará dinámicamente -->
+                    </table>
+                </div>
+            </section>
+            
+            <section class="instructions">
+                <h2>Instrucciones</h2>
+                <ol>
+                    <li>Carga tu archivo de texto con datos separados por tabs</li>
+                    <li>Revisa la vista previa para verificar los datos</li>
+                    <li>Haz clic en "Procesar Planilla" para combinar las columnas y normalizar el texto</li>
+                    <li>Descarga el resultado cuando esté listo</li>
+                </ol>
+                <p><strong>Nota:</strong> La aplicación combinará "Calle/Avenida y altura" con "Localidad" y normalizará el texto (eliminará tildes, diéresis, etc.)</p>
+            </section>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
